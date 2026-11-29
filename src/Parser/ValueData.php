@@ -52,7 +52,8 @@ class ValueData {
 	}
 
 	public function methodExists($name) {
-		return method_exists($this->data, $name);
+		return (is_object($this->data) || is_string($this->data)) 
+            && method_exists($this->data, $name);
 	}
 
 	public function parseNested($parser, $token, $funcName) {
